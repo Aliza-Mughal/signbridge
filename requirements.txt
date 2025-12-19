@@ -1,0 +1,19 @@
+yt-dlp
+ffmpeg-python
+pydub
+whisper                 # openai/whisper package; if it errors, see note below
+googletrans==4.0.0-rc1
+fastapi
+uvicorn[standard]
+numpy
+pandas
+opencv-python
+mediapipe
+torch
+torchvision
+transformers
+datasets
+pyyaml
+python-multipart
+pydantic
+onnxruntime  # optional later
