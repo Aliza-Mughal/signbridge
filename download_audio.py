@@ -2,7 +2,6 @@ import yt_dlp
 import ffmpeg
 from pathlib import Path
 
-# Folder where audio will be saved
 OUTPUT_DIR = Path("data/audio")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -19,10 +18,12 @@ def download_youtube_audio(url):
         info = ydl.extract_info(url, download=True)
         video_id = info.get('id')
         ext = info.get('ext', 'webm')
+
         input_file = OUTPUT_DIR / f"{video_id}.{ext}"
         wav_file = OUTPUT_DIR / f"{video_id}.wav"
 
-        # Convert to .wav using ffmpeg
+        print("🎧 Converting FULL audio...")
+
         (
             ffmpeg
             .input(str(input_file))
@@ -31,7 +32,10 @@ def download_youtube_audio(url):
             .run(quiet=True)
         )
 
-        print(f"Audio saved as: {wav_file}")
+        print(f"✅ Full audio saved: {wav_file}")
+
+        return str(wav_file)
+
 
 if __name__ == "__main__":
     youtube_url = input("Enter YouTube URL: ")

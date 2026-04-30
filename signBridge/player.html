@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    iframe {
+      width: 90%;
+      height: 90%;
+      border: none;
+      border-radius: 12px;
+      background: black;
+    }
+  </style>
+</head>
+<body>
+
+<iframe id="player"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowfullscreen>
+</iframe>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const id = params.get("id");
+
+  document.getElementById("player").src =
+    "https://www.youtube-nocookie.com/embed/" + id +
+    "?autoplay=1&mute=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin=" +
+    encodeURIComponent(location.origin);
+</script>
+
+</body>
+</html>

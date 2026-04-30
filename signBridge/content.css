@@ -1,0 +1,68 @@
+#psl-overlay {
+
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+
+  width: 280px;
+  height: 220px;
+
+  background: black;
+
+  border-radius: 16px;
+
+  overflow: hidden;
+
+  box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+
+  z-index: 999999;
+
+  resize: both;
+
+}
+
+#psl-header {
+
+  background: linear-gradient(135deg,#6a5cff,#8a7dff);
+
+  color: white;
+
+  padding: 7px 10px;
+
+  font-size: 13px;
+
+  font-weight: bold;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  cursor: move;
+
+}
+
+#psl-close {
+
+  background: transparent;
+
+  border: none;
+
+  color: white;
+
+  font-size: 14px;
+
+  cursor: pointer;
+
+}
+
+#psl-player {
+
+  width: 100%;
+
+  height: calc(100% - 30px);
+
+  object-fit: cover;
+
+}

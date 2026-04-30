@@ -1,19 +1,24 @@
+ # Backend Framework
+flask
+flask-cors
+
+# API & Environment (Whisper via Groq)
+groq
+python-dotenv
+requests
+
+# YouTube Audio Extraction
 yt-dlp
-ffmpeg-python
+
+# Audio Processing
 pydub
-whisper                 # openai/whisper package; if it errors, see note below
-googletrans==4.0.0-rc1
-fastapi
-uvicorn[standard]
+ffmpeg-python
+
+# Data Processing
 numpy
-pandas
-opencv-python
-mediapipe
-torch
-torchvision
-transformers
-datasets
-pyyaml
-python-multipart
-pydantic
-onnxruntime  # optional later
+tqdm
+
+# Text Processing / NLP
+rapidfuzz
+nltk
+spacy

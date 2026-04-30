@@ -14,21 +14,24 @@ def _load_model():
     return _tokenizer, _model
 
 
-def translate_to_english(text: str, src_lang: str = None) -> str:
-    """Translate text to English using Hugging Face M2M100."""
+def translate_to_english(text: str, src_lang: str = "ur") -> str:
     if not text:
         return ""
 
     tokenizer, model = _load_model()
 
-    if src_lang:
-        tokenizer.src_lang = src_lang 
-    tokenizer.tgt_lang = "en"
+    tokenizer.src_lang = src_lang
 
-    inputs = tokenizer(text, return_tensors="pt", truncation=True, max_length=512)
-    generated_tokens = model.generate(**inputs, max_length=512)
-    out = tokenizer.batch_decode(generated_tokens, skip_special_tokens=True)[0]
-    return out
+    encoded = tokenizer(text, return_tensors="pt", truncation=True, max_length=512)
+
+    # FORCE English output
+    generated_tokens = model.generate(
+        **encoded,
+        forced_bos_token_id=tokenizer.get_lang_id("en"),
+        max_length=512
+    )
+
+    return tokenizer.batch_decode(generated_tokens, skip_special_tokens=True)[0]
 
 
 if __name__ == "__main__":
